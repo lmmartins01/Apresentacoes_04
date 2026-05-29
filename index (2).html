@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PAI Insuficiência Cardíaca · ULS Loures-Odivelas</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter+Tight:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0a1929;
+    --bg-2:#0f2942;
+    --ink:#e8f1f8;
+    --ink-soft:#a8c2d6;
+    --ink-dim:#6f8aa3;
+    --azul:#1d6fb8;
+    --azul-claro:#3aa0e8;
+    --azul-profundo:#08385e;
+    --verde:#13a981;
+    --verde-claro:#3dd9a8;
+    --verde-profundo:#0a6b53;
+    --acento:#f5d76e;
+    --alerta:#e85d75;
+    --linha:rgba(168,194,214,.18);
+    --linha-forte:rgba(168,194,214,.35);
+    --serif:'Fraunces', Georgia, serif;
+    --sans:'Inter Tight', system-ui, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+
+  html, body { background: var(--bg); }
+  .reveal { font-family: var(--sans); color: var(--ink); font-weight: 400; }
+  .reveal .slides { text-align: left; }
+
+  .reveal section {
+    padding: 0;
+    height: 100%;
+  }
+
+  /* ---- Tipografia ---- */
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
+    font-family: var(--serif);
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    text-transform: none;
+    margin: 0 0 .5em 0;
+    line-height: 1.05;
+  }
+  .reveal h1 { font-size: 3.6em; font-weight: 400; }
+  .reveal h2 { font-size: 2.4em; font-weight: 400; }
+  .reveal h3 { font-size: 1.6em; }
+  .reveal h4 { font-size: 1.62em; font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
+  .reveal p { line-height: 1.55; font-size: 1.26em; }
+  .reveal em { font-style: italic; color: var(--verde-claro); font-family: var(--serif); }
+  .reveal strong { color: var(--ink); font-weight: 600; }
+
+  /* ---- Tag/eyebrow ---- */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    color: var(--verde-claro);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 0.8em;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 1px;
+    background: var(--verde);
+  }
+
+  /* ---- Slide base ---- */
+  .slide-wrap {
+    height: 100%;
+    width: 100%;
+    padding: 4.5em 5em 3em 5em;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .slide-num {
+    position: absolute;
+    bottom: 1.4em;
+    right: 2em;
+    font-family: var(--mono);
+    font-size: 0.84em;
+    color: var(--ink-dim);
+    letter-spacing: 0.15em;
+  }
+  .slide-foot {
+    position: absolute;
+    bottom: 1.4em;
+    left: 2em;
+    font-family: var(--mono);
+    font-size: 0.84em;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+  }
+
+  /* ---- CAPA ---- */
+  .capa {
+    background:
+      radial-gradient(ellipse at top right, rgba(19,169,129,.18), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(29,111,184,.25), transparent 55%),
+      linear-gradient(180deg, #051426 0%, #0a1929 100%);
+    overflow: hidden;
+  }
+  .capa::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(168,194,214,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(168,194,214,.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .capa-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5em;
+    box-sizing: border-box;
+  }
+  .capa h1 {
+    font-size: 5em;
+    font-family: var(--serif);
+    font-weight: 300;
+    letter-spacing: -0.035em;
+    line-height: 0.95;
+  }
+  .capa h1 em {
+    font-style: italic;
+    color: var(--verde-claro);
+    font-weight: 400;
+  }
+  .capa .sub {
+    color: var(--ink-soft);
+    font-size: 1.1em;
+    max-width: 720px;
+    margin-top: 1em;
+    line-height: 1.55;
+  }
+  .capa-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-family: var(--mono);
+    font-size: 0.7em;
+    color: var(--ink-dim);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  .capa-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--mono);
+    font-size: 0.65em;
+    color: var(--ink-dim);
+    letter-spacing: 0.1em;
+  }
+  .heart-icon {
+    width: 38px;
+    height: 38px;
+    border: 1.5px solid var(--verde-claro);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--verde-claro);
+  }
+
+  /* ---- Hero stat layouts ---- */
+  .big-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0.5em 0;
+  }
+  .big-stat .num {
+    font-family: var(--serif);
+    font-size: 6em;
+    font-weight: 300;
+    line-height: 1;
+    color: var(--verde-claro);
+    letter-spacing: -0.04em;
+  }
+  .big-stat .lbl {
+    font-family: var(--sans);
+    font-size: 0.95em;
+    color: var(--ink-soft);
+    margin-top: 0.5em;
+    max-width: 380px;
+  }
+
+  /* ---- Grid de KPIs ---- */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2em;
+    margin-top: 1.5em;
+  }
+  .kpi {
+    border: 1px solid var(--linha);
+    padding: 1.4em 1.2em;
+    border-radius: 4px;
+    background: rgba(255,255,255,.015);
+    position: relative;
+    overflow: hidden;
+  }
+  .kpi::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 2px; height: 100%;
+    background: linear-gradient(180deg, var(--verde-claro), transparent);
+  }
+  .kpi .v {
+    font-family: var(--serif);
+    font-size: 2.6em;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.025em;
+  }
+  .kpi .v em { color: var(--verde-claro); }
+  .kpi .l {
+    font-family: var(--sans);
+    font-size: 0.9em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-top: 0.8em;
+  }
+  .kpi .desc {
+    font-size: 1.02em;
+    color: var(--ink-dim);
+    margin-top: 0.5em;
+    line-height: 1.45;
+  }
+
+  /* ---- Listas ---- */
+  .reveal ul, .reveal ol { list-style: none; padding: 0; margin: 0; }
+  .reveal li {
+    padding: 0.7em 0;
+    padding-left: 1.8em;
+    position: relative;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--linha);
+    line-height: 1.5;
+    font-size: 1.26em;
+  }
+  .reveal li:last-child { border-bottom: none; }
+  .reveal li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 1.2em;
+    width: 12px; height: 1px;
+    background: var(--verde-claro);
+  }
+  .reveal li strong { color: var(--ink); }
+
+  /* ---- Layout 2 colunas ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3em;
+    flex: 1;
+    align-items: flex-start;
+  }
+  .two-col-wide {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 3em;
+    flex: 1;
+    align-items: stretch;
+  }
+
+  /* ---- Quote / citação ---- */
+  .quote-block {
+    border-left: 2px solid var(--verde-claro);
+    padding: 0.3em 0 0.3em 1.5em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.86em;
+    color: var(--ink);
+    line-height: 1.4;
+    max-width: 900px;
+  }
+  .quote-block .source {
+    font-size: 0.42em;
+    font-family: var(--sans);
+    font-style: normal;
+    color: var(--ink-dim);
+    display: block;
+    margin-top: 1em;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ---- Slide titulo seccao ---- */
+  .section-divider {
+    background: linear-gradient(135deg, #051426 0%, #08385e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    position: relative;
+  }
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at center, rgba(61,217,168,.15), transparent 60%);
+  }
+  .section-divider .inner {
+    position: relative;
+    z-index: 2;
+    padding: 0 6em;
+  }
+  .section-divider .num {
+    font-family: var(--mono);
+    font-size: 1.02em;
+    color: var(--verde-claro);
+    letter-spacing: 0.25em;
+    margin-bottom: 0.5em;
+  }
+  .section-divider h2 {
+    font-size: 4em;
+    font-family: var(--serif);
+    font-weight: 300;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .section-divider h2 em {
+    color: var(--verde-claro);
+    font-style: italic;
+  }
+  .section-divider .descricao {
+    color: var(--ink-soft);
+    font-size: 1.38em;
+    max-width: 760px;
+    margin-top: 1.5em;
+    line-height: 1.55;
+  }
+
+  /* ---- Comparativo barras ---- */
+  .bar-comp {
+    display: flex;
+    gap: 1em;
+    align-items: flex-end;
+    margin-top: 1em;
+    height: 280px;
+  }
+  .bar-comp .col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    height: 100%;
+    justify-content: flex-end;
+  }
+  .bar-comp .bar {
+    background: linear-gradient(180deg, var(--azul-claro), var(--azul));
+    color: white;
+    padding: 0.5em;
+    text-align: center;
+    font-family: var(--serif);
+    font-size: 1.1em;
+    border-radius: 2px 2px 0 0;
+    transition: all .5s;
+  }
+  .bar-comp .bar.verde {
+    background: linear-gradient(180deg, var(--verde-claro), var(--verde));
+  }
+  .bar-comp .lbl {
+    font-size: 0.55em;
+    color: var(--ink-soft);
+    text-align: center;
+    margin-top: 0.6em;
+    font-family: var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ---- Cenário slider ---- */
+  .scen-control {
+    display: flex;
+    gap: 0.6em;
+    margin-bottom: 1.5em;
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+    padding: 0.3em;
+    background: rgba(255,255,255,.02);
+    width: max-content;
+  }
+  .scen-btn {
+    background: transparent;
+    border: none;
+    color: var(--ink-dim);
+    padding: 0.6em 1.4em;
+    font-family: var(--mono);
+    font-size: 0.84em;
+    cursor: pointer;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    transition: all .3s;
+  }
+  .scen-btn:hover { color: var(--ink); }
+  .scen-btn.active {
+    background: linear-gradient(135deg, var(--azul), var(--verde));
+    color: white;
+  }
+  .scen-content {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 2.5em;
+    flex: 1;
+    align-items: stretch;
+  }
+  .scen-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9em;
+  }
+  .scen-stat {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0.7em 0;
+    border-bottom: 1px solid var(--linha);
+  }
+  .scen-stat .l {
+    font-size: 1.02em;
+    color: var(--ink-soft);
+    text-transform: none;
+    letter-spacing: 0;
+    max-width: 60%;
+    line-height: 1.4;
+  }
+  .scen-stat .v {
+    font-family: var(--serif);
+    font-size: 2.05em;
+    color: var(--verde-claro);
+    font-weight: 400;
+  }
+  .scen-stat.destaque .v {
+    font-size: 2.7em;
+    color: var(--acento);
+  }
+  .scen-chart-wrap {
+    background: rgba(255,255,255,.015);
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+    padding: 1.5em;
+    position: relative;
+  }
+
+  /* ---- Tabela ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1em;
+    font-size: 1.08em;
+  }
+  th {
+    text-align: left;
+    padding: 0.9em 0.6em;
+    border-bottom: 1.5px solid var(--linha-forte);
+    color: var(--verde-claro);
+    font-family: var(--mono);
+    font-size: 0.95em;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 500;
+  }
+  td {
+    padding: 0.9em 0.6em;
+    border-bottom: 1px solid var(--linha);
+    color: var(--ink-soft);
+  }
+  td.num {
+    font-family: var(--serif);
+    color: var(--ink);
+    text-align: right;
+    font-size: 1.1em;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr.total td { background: rgba(19,169,129,.08); color: var(--ink); font-weight: 600; }
+  tr.total td.num { color: var(--verde-claro); }
+
+  /* ---- Fluxo / Pipeline ---- */
+  .pipeline {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    margin: 1.5em 0;
+  }
+  .pipe-step {
+    flex: 1;
+    padding: 1.2em 1em;
+    background: rgba(255,255,255,.02);
+    border-top: 2px solid var(--verde-claro);
+    position: relative;
+    margin-right: 1.2em;
+  }
+  .pipe-step:last-child { margin-right: 0; }
+  .pipe-step::after {
+    content: '→';
+    position: absolute;
+    right: -1em;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--verde-claro);
+    font-size: 1.4em;
+  }
+  .pipe-step:last-child::after { display: none; }
+  .pipe-step .step-num {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    color: var(--verde-claro);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.6em;
+  }
+  .pipe-step .step-tit {
+    font-family: var(--serif);
+    font-size: 1.5em;
+    color: var(--ink);
+    margin-bottom: 0.5em;
+    line-height: 1.2;
+  }
+  .pipe-step .step-desc {
+    font-size: 1.05em;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+  /* ---- Highlight box ---- */
+  .highlight-box {
+    background: linear-gradient(135deg, rgba(19,169,129,.12), rgba(29,111,184,.08));
+    border: 1px solid var(--verde-profundo);
+    padding: 1.5em 2em;
+    border-radius: 4px;
+    margin-top: 1em;
+  }
+  .highlight-box h4 {
+    color: var(--verde-claro);
+    margin-bottom: 0.5em;
+  }
+  .highlight-box p {
+    color: var(--ink-soft);
+    font-size: 1.2em;
+    margin: 0;
+    line-height: 1.55;
+  }
+
+  /* ---- Texto Slide ---- */
+  .lede {
+    font-family: var(--serif);
+    font-size: 1.86em;
+    color: var(--ink);
+    line-height: 1.4;
+    max-width: 900px;
+    font-weight: 300;
+    margin-bottom: 1em;
+  }
+  .lede em { color: var(--verde-claro); }
+  .body-text { color: var(--ink-soft); font-size: 1.32em; line-height: 1.65; max-width: 850px; }
+  .body-text strong { color: var(--ink); }
+
+  /* ---- Equipa cards ---- */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    margin-top: 1.5em;
+  }
+  .team-card {
+    border-left: 2px solid var(--verde-claro);
+    padding: 0.8em 1.2em;
+    background: rgba(255,255,255,.02);
+  }
+  .team-card .role {
+    font-family: var(--mono);
+    font-size: 0.84em;
+    color: var(--verde-claro);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.4em;
+  }
+  .team-card .fte {
+    font-family: var(--serif);
+    font-size: 2.05em;
+    color: var(--ink);
+    line-height: 1;
+  }
+  .team-card .desc {
+    font-size: 1.02em;
+    color: var(--ink-soft);
+    margin-top: 0.5em;
+    line-height: 1.45;
+  }
+
+  /* ---- Reveal overrides ---- */
+  .reveal .progress { color: var(--verde-claro); height: 2px; }
+  .reveal .controls { color: var(--verde-claro); }
+
+  /* slide print-friendly */
+  .reveal section[data-background-color] { background-color: var(--bg); }
+
+  /* ---- Mapa simples ULSLO ---- */
+  .ulslo-stat-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1em;
+    margin-top: 1em;
+  }
+  .ulslo-stat {
+    text-align: left;
+  }
+  .ulslo-stat .v {
+    font-family: var(--serif);
+    font-size: 2.2em;
+    color: var(--verde-claro);
+    line-height: 1;
+    font-weight: 400;
+  }
+  .ulslo-stat .l {
+    font-size: 0.9em;
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.5em;
+  }
+
+  /* badges */
+  .badge {
+    display: inline-block;
+    padding: 0.3em 0.9em;
+    border: 1px solid var(--verde-claro);
+    color: var(--verde-claro);
+    font-family: var(--mono);
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    border-radius: 2em;
+    margin-right: 0.5em;
+  }
+
+  /* Final slide */
+  .final {
+    background:
+      radial-gradient(ellipse at top right, rgba(19,169,129,.18), transparent 55%),
+      radial-gradient(ellipse at bottom left, rgba(29,111,184,.25), transparent 55%),
+      linear-gradient(180deg, #051426 0%, #0a1929 100%);
+  }
+
+  /* ROI big number */
+  .roi-big {
+    text-align: center;
+    padding: 2em 0;
+  }
+  .roi-big .num {
+    font-family: var(--serif);
+    font-size: 7em;
+    font-weight: 300;
+    color: var(--acento);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .roi-big .lbl {
+    color: var(--ink-soft);
+    margin-top: 1em;
+    font-size: 1em;
+  }
+
+  /* ---- Fatores Críticos de Sucesso ---- */
+  .fcs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em 1.2em;
+    margin-top: 1.5em;
+  }
+  .fcs-card {
+    background: rgba(255,255,255,.02);
+    border: 1px solid var(--linha);
+    border-radius: 4px;
+    padding: 1.3em 1.4em;
+    position: relative;
+    transition: all .3s;
+    overflow: hidden;
+  }
+  .fcs-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0;
+    width: 100%; height: 2px;
+    background: linear-gradient(90deg, var(--verde-claro), var(--azul-claro));
+    opacity: 0.7;
+  }
+  .fcs-card .fcs-num {
+    font-family: var(--mono);
+    font-size: 0.95em;
+    color: var(--verde-claro);
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5em;
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+  }
+  .fcs-card .fcs-tit {
+    font-family: var(--serif);
+    font-size: 1.3em;
+    color: var(--ink);
+    font-weight: 500;
+    line-height: 1.2;
+    margin-bottom: 0.5em;
+    letter-spacing: -0.01em;
+  }
+  .fcs-card .fcs-desc {
+    font-size: 0.95em;
+    color: var(--ink-soft);
+    line-height: 1.45;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============ SLIDE 1: CAPA ============ -->
+<section data-background-color="#0a1929" class="capa">
+  <div class="capa-content">
+    <div class="capa-header">
+      <span>ULS LOURES&middot;ODIVELAS</span>
+      <span>NOV 2025 &middot; CA</span>
+    </div>
+    <div>
+      <div style="font-family:var(--mono);font-size:0.7em;color:var(--verde-claro);letter-spacing:0.25em;margin-bottom:1.2em;">
+        PERCURSO ASSISTENCIAL INTEGRADO
+      </div>
+      <h1>
+        Insuficiência<br>
+        <em>Cardíaca.</em>
+      </h1>
+      <p class="sub">
+        Proposta de implementação de um modelo integrado de cuidados para 2&thinsp;470 utentes, com automação de seguimento, articulação CSP–Hospital e impacto mensurável em internamentos evitáveis.
+      </p>
+    </div>
+    <div class="capa-footer">
+      <div>
+        <div style="color:var(--ink);font-family:var(--serif);font-size:1.4em;font-style:italic;margin-bottom:0.3em;">Apresentação ao Conselho de Administração</div>
+        <div>Equipa Coordenadora do PAI-IC &middot; Departamento de Gestão em Saúde Integrada</div>
+      </div>
+      <div style="text-align:right;">
+        <span class="heart-icon">♥</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2: AGENDA ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Agenda &middot; 20 minutos</div>
+    <h2>Os <em>cinco</em> momentos desta apresentação.</h2>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2em 4em;margin-top:2em;">
+      <div>
+        <div style="font-family:var(--mono);color:var(--verde-claro);font-size:0.6em;letter-spacing:0.2em;margin-bottom:0.5em;">01 &middot; 4 min</div>
+        <h3 style="margin-bottom:0.4em;">Porquê agora</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;">A epidemiologia da IC e o impacto na ULSLO em 2024.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);color:var(--verde-claro);font-size:0.6em;letter-spacing:0.2em;margin-bottom:0.5em;">02 &middot; 5 min</div>
+        <h3 style="margin-bottom:0.4em;">Quem são os nossos doentes</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;">Análise dos 2 470 utentes — complexidade, custos e padrões de procura.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);color:var(--verde-claro);font-size:0.6em;letter-spacing:0.2em;margin-bottom:0.5em;">03 &middot; 5 min</div>
+        <h3 style="margin-bottom:0.4em;">O percurso proposto</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;">Arquitetura clínica integrada e monitorização remota.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--mono);color:var(--verde-claro);font-size:0.6em;letter-spacing:0.2em;margin-bottom:0.5em;">04 &middot; 4 min</div>
+        <h3 style="margin-bottom:0.4em;">O caso financeiro</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;">Três cenários de implementação com ROI mensurável.</p>
+      </div>
+      <div style="grid-column:span 2;">
+        <div style="font-family:var(--mono);color:var(--verde-claro);font-size:0.6em;letter-spacing:0.2em;margin-bottom:0.5em;">05 &middot; 2 min</div>
+        <h3 style="margin-bottom:0.4em;">O que pedimos ao Conselho</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;">Recursos humanos, financeiros e mandato político para arrancar em 2026.</p>
+      </div>
+    </div>
+    <div class="slide-foot">PAI-IC &middot; ULSLO</div>
+    <div class="slide-num">02 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SECÇÃO 1 DIVISÓRIA ============ -->
+<section class="section-divider">
+  <div class="inner">
+    <div class="num">CAPÍTULO 01</div>
+    <h2>Porquê <em>agora</em>.</h2>
+    <p class="descricao">A insuficiência cardíaca é a segunda causa nacional de internamentos evitáveis. Em Portugal, nove em cada dez doentes desconhecem o diagnóstico. Na ULSLO, vemos apenas a ponta do iceberg.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 4: O PROBLEMA ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">O problema clínico</div>
+    <h2>A IC é uma <em>epidemia silenciosa</em>.</h2>
+
+    <div class="two-col" style="margin-top:1.5em;">
+      <div>
+        <p class="body-text">
+          O estudo <strong>PORTHOS (2024)</strong> revelou que a prevalência real de IC em adultos com ≥50 anos em Portugal é de <strong>16,54%</strong> — muito acima dos 4,36% estimados pelo EPICA em 2002. Predomina o fenótipo HFpEF (fração de ejeção preservada).
+        </p>
+        <div class="highlight-box" style="margin-top:1.5em;">
+          <h4>9 em cada 10</h4>
+          <p>doentes desconheciam previamente o seu diagnóstico de IC (PORTHOS, 2024).</p>
+        </div>
+      </div>
+      <div>
+        <p class="body-text">
+          Na ULSLO temos <strong>2&thinsp;470 utentes codificados</strong> com IC — apenas 1,1% da população inscrita. Esperaríamos várias vezes mais. <strong>Não temos um problema de baixa prevalência: temos um problema de subdiagnóstico.</strong>
+        </p>
+        <div style="margin-top:1.5em;padding-top:1em;border-top:1px solid var(--linha);">
+          <div style="display:flex;justify-content:space-between;padding:0.6em 0;border-bottom:1px solid var(--linha);">
+            <span style="color:var(--ink-soft);font-size:0.8em;">Prevalência codificada ULSLO</span>
+            <span style="font-family:var(--serif);color:var(--ink);">1,1%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:0.6em 0;border-bottom:1px solid var(--linha);">
+            <span style="color:var(--ink-soft);font-size:0.8em;">Prevalência esperada (≥50 anos)</span>
+            <span style="font-family:var(--serif);color:var(--verde-claro);">~16,5%</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:0.6em 0;">
+            <span style="color:var(--ink-soft);font-size:0.8em;">2.ª causa nacional de internamentos evitáveis</span>
+            <span style="font-family:var(--serif);color:var(--alerta);">IC</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">PORTHOS 2024 &middot; IQVIA &middot; ULSLO 2024</div>
+    <div class="slide-num">04 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 5: ALINHAMENTO ESTRATÉGICO ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Alinhamento estratégico</div>
+    <h2>Três <em>convergências</em> que tornam este o momento certo.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:2em;margin-top:2em;flex:1;align-content:start;">
+      <div>
+        <div style="font-family:var(--serif);font-size:4em;color:var(--verde-claro);line-height:1;font-weight:300;">i.</div>
+        <h3 style="margin-top:0.3em;">Liderança do Conselho de Administração</h3>
+        <p style="color:var(--ink-soft);font-size:0.8em;line-height:1.55;">O CA da ULSLO identificou a IC como área prioritária pela elevada prevalência, mortalidade, variabilidade assistencial e consumo de recursos hospitalares.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--serif);font-size:4em;color:var(--verde-claro);line-height:1;font-weight:300;">ii.</div>
+        <h3 style="margin-top:0.3em;">AESE Business School</h3>
+        <p style="color:var(--ink-soft);font-size:0.8em;line-height:1.55;">Robustez conceptual através do Programa de Gestão e Liderança em Saúde, com alinhamento ao <em>value-based healthcare</em> e gestão de processos.</p>
+      </div>
+      <div>
+        <div style="font-family:var(--serif);font-size:4em;color:var(--verde-claro);line-height:1;font-weight:300;">iii.</div>
+        <h3 style="margin-top:0.3em;">Mentoria ULS Litoral Alentejano</h3>
+        <p style="color:var(--ink-soft);font-size:0.8em;line-height:1.55;">Entidade piloto JADECARE com PAI-IC operacional desde 2023. Transferência de conhecimento, documentação e modelo de articulação CSP–Hospital–Domicílio.</p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:auto;">
+      "A IC representa um dos maiores desafios contemporâneos dos sistemas de saúde."
+      <span class="source">Documento de fundamentação PAI-IC ULSLO &middot; 2025</span>
+    </div>
+    <div class="slide-foot">FUNDAMENTAÇÃO</div>
+    <div class="slide-num">05 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SECÇÃO 2 DIVISÓRIA ============ -->
+<section class="section-divider">
+  <div class="inner">
+    <div class="num">CAPÍTULO 02</div>
+    <h2>Quem são os <em>nossos doentes</em>.</h2>
+    <p class="descricao">Análise IQVIA de 2 470 utentes codificados com IC na ULS Loures-Odivelas em 2024 — caracterização, perfil de procura e marcadores de risco.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 7: PERFIL POPULACIONAL ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Perfil populacional · IQVIA 2024</div>
+    <h2>Uma população <em>complexa</em>, idosa, multimórbida.</h2>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="v">2&thinsp;470</div>
+        <div class="l">Utentes incluídos</div>
+        <div class="desc">1,1% dos 234 067 inscritos na ULSLO</div>
+      </div>
+      <div class="kpi">
+        <div class="v">77,6 <span style="font-size:0.5em;color:var(--ink-soft);">anos</span></div>
+        <div class="l">Idade média</div>
+        <div class="desc">76,3% têm 65+ anos; 30,4% têm 85+</div>
+      </div>
+      <div class="kpi">
+        <div class="v">18,4</div>
+        <div class="l">Diagnósticos por utente</div>
+        <div class="desc">69,1% têm 10 ou mais diagnósticos</div>
+      </div>
+      <div class="kpi">
+        <div class="v"><em>5,26</em></div>
+        <div class="l">IDRA · Risco Ajustado</div>
+        <div class="desc">+478% acima do utente médio da ULSLO (0,91)</div>
+      </div>
+    </div>
+
+    <div class="two-col" style="margin-top:2em;">
+      <div>
+        <h4 style="color:var(--verde-claro);margin-bottom:0.6em;">Marcadores de risco clínico</h4>
+        <ul>
+          <li><strong>73,5%</strong> são polimedicados (≥10 fármacos)</li>
+          <li><strong>100%</strong> têm pelo menos uma doença crónica; média de <strong>7,1</strong></li>
+          <li><strong>9,7%</strong> taxa de mortalidade em 2024 (239 óbitos)</li>
+          <li><strong>23%</strong> probabilidade média de internamento a 12 meses</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="color:var(--verde-claro);margin-bottom:0.6em;">Comorbilidades mais frequentes</h4>
+        <ul>
+          <li>Hipertensão com complicações <strong>56,7%</strong></li>
+          <li>Doenças do metabolismo lipídico <strong>48,1%</strong></li>
+          <li>Arritmia cardíaca <strong>43,4%</strong></li>
+          <li>Obesidade <strong>40,4%</strong> &middot; Diabetes T2 <strong>22,9%</strong></li>
+        </ul>
+      </div>
+    </div>
+    <div class="slide-foot">FONTE: IQVIA · RELATÓRIO PAI-IC 2024</div>
+    <div class="slide-num">07 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 8: PROCURA DE CUIDADOS ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Perfil de procura</div>
+    <h2>O sistema atual é <em>reativo</em>, não preventivo.</h2>
+
+    <div class="two-col-wide" style="margin-top:1.5em;">
+      <div>
+        <p class="body-text" style="margin-bottom:1.5em;">
+          Em 2024, os 2&thinsp;470 utentes geraram <strong>47&thinsp;037 contactos</strong> com o sistema. A média de 19,0 contactos por utente esconde uma realidade mais grave: a maior parte dos episódios é gerada em contexto de descompensação, não de seguimento programado.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1em;">
+          <div class="kpi">
+            <div class="v">59,4%</div>
+            <div class="l">Utentes com ≥1 urgência</div>
+          </div>
+          <div class="kpi">
+            <div class="v" style="color:var(--alerta);">43,1%</div>
+            <div class="l">Urgências evitáveis</div>
+          </div>
+          <div class="kpi">
+            <div class="v">41,4%</div>
+            <div class="l">Utentes com internamento</div>
+          </div>
+          <div class="kpi">
+            <div class="v" style="color:var(--alerta);">6,8%</div>
+            <div class="l">Hiper-frequentadores SU</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1em;">Distribuição dos contactos · 2024</h4>
+        <div class="bar-comp">
+          <div class="col">
+            <div class="bar" style="height:95%;">27&thinsp;495</div>
+            <div class="lbl">Consultas CSP</div>
+          </div>
+          <div class="col">
+            <div class="bar verde" style="height:46%;">13&thinsp;348</div>
+            <div class="lbl">Cons. Hospitalares</div>
+          </div>
+          <div class="col">
+            <div class="bar" style="height:13%;">3&thinsp;664</div>
+            <div class="lbl">Urgências</div>
+          </div>
+          <div class="col">
+            <div class="bar verde" style="height:5%;">1&thinsp;459</div>
+            <div class="lbl">Internamentos</div>
+          </div>
+          <div class="col">
+            <div class="bar" style="height:4%;">1&thinsp;071</div>
+            <div class="lbl">Amb. Hospitalar</div>
+          </div>
+        </div>
+        <p style="font-size:0.7em;color:var(--ink-dim);margin-top:1em;font-style:italic;">
+          169 utentes (6,8%) concentram 1&thinsp;248 episódios de urgência — quase 34% do total.
+        </p>
+      </div>
+    </div>
+    <div class="slide-foot">FONTE: IQVIA · RELATÓRIO PAI-IC 2024</div>
+    <div class="slide-num">08 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 9: CUSTOS ATUAIS ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">O custo do status quo</div>
+    <h2>€&thinsp;13 <em>milhões</em> em 2024 — mais de metade em internamentos.</h2>
+
+    <div class="two-col-wide" style="margin-top:1.5em;">
+      <div>
+        <div class="big-stat" style="margin-bottom:0;">
+          <div class="num" style="font-size:5em;">€12,99M</div>
+          <div class="lbl">Custo total dos 2 470 utentes em 2024</div>
+        </div>
+        <table style="margin-top:1.5em;">
+          <thead>
+            <tr><th>Tipo de consumo</th><th style="text-align:right;">Custo</th><th style="text-align:right;">%</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Internamentos</td><td class="num">6,33M €</td><td class="num">48,8%</td></tr>
+            <tr><td>Medicamentos</td><td class="num">3,15M €</td><td class="num">24,2%</td></tr>
+            <tr><td>Ambulatório hospitalar</td><td class="num">1,58M €</td><td class="num">12,2%</td></tr>
+            <tr><td>Consultas hospitalares</td><td class="num">1,04M €</td><td class="num">8,0%</td></tr>
+            <tr><td>Consultas CSP</td><td class="num">0,41M €</td><td class="num">3,2%</td></tr>
+            <tr><td>Urgências e MCDT</td><td class="num">0,48M €</td><td class="num">3,6%</td></tr>
+            <tr class="total"><td>Total</td><td class="num">12,99M €</td><td class="num">100%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1em;">Concentração de custos</h4>
+        <p class="body-text">
+          A análise de Pareto sobre estes utentes é dramática: <strong>10% dos utentes concentram 39% dos custos totais</strong>, e 20% concentram 57%.
+        </p>
+        <div class="highlight-box" style="margin-top:1.5em;">
+          <h4>Implicação estratégica</h4>
+          <p>Uma intervenção focada nos utentes de maior risco — identificáveis pelas variáveis <em>probabilidade de internamento</em>, <em>NUR 4–5</em> e <em>hiper-frequentadores SU</em> — tem o maior retorno por euro investido.</p>
+        </div>
+        <div style="margin-top:2em;padding:1em 1.5em;border-left:2px solid var(--alerta);background:rgba(232,93,117,.08);">
+          <div style="font-family:var(--mono);font-size:0.55em;color:var(--alerta);letter-spacing:0.15em;margin-bottom:0.3em;">CUSTO MÉDIO POR INTERNAMENTO</div>
+          <div style="font-family:var(--serif);font-size:2.2em;color:var(--alerta);line-height:1;">€&thinsp;6&thinsp;198</div>
+          <div style="font-size:0.75em;color:var(--ink-soft);margin-top:0.4em;">por episódio de internamento na ULSLO</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">FONTE: IQVIA · RELATÓRIO PAI-IC 2024</div>
+    <div class="slide-num">09 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 10: ONDE PERDEMOS UTENTES ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Pontos de fuga do sistema</div>
+    <h2>Onde estamos a <em>perder</em> oportunidades de intervenção.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5em;margin-top:1.5em;flex:1;align-content:flex-start;">
+      <div style="border-top:2px solid var(--alerta);padding-top:1.2em;">
+        <div style="font-family:var(--serif);font-size:3em;color:var(--alerta);font-weight:400;line-height:1;">13,8%</div>
+        <h4 style="margin-top:0.6em;color:var(--ink);">Sem equipa de família</h4>
+        <p style="color:var(--ink-soft);font-size:0.78em;line-height:1.5;">342 utentes com IC sem médico/enfermeiro de família. Apresentam IDRA de 6,17 (vs 5,26 da população PAI).</p>
+      </div>
+      <div style="border-top:2px solid var(--alerta);padding-top:1.2em;">
+        <div style="font-family:var(--serif);font-size:3em;color:var(--alerta);font-weight:400;line-height:1;">57,8%</div>
+        <h4 style="margin-top:0.6em;color:var(--ink);">NUR 2-4 sem MGF</h4>
+        <p style="color:var(--ink-soft);font-size:0.78em;line-height:1.5;">108 utentes com risco moderado a alto não tiveram consulta de Medicina Geral e Familiar em 2024.</p>
+      </div>
+      <div style="border-top:2px solid var(--alerta);padding-top:1.2em;">
+        <div style="font-family:var(--serif);font-size:3em;color:var(--alerta);font-weight:400;line-height:1;">20,7%</div>
+        <h4 style="margin-top:0.6em;color:var(--ink);">Contactos fora da ULS</h4>
+        <p style="color:var(--ink-soft);font-size:0.78em;line-height:1.5;">9 732 contactos perdidos — incluindo 51,3% das consultas hospitalares e 30,9% das urgências.</p>
+      </div>
+      <div style="border-top:2px solid var(--alerta);padding-top:1.2em;">
+        <div style="font-family:var(--serif);font-size:3em;color:var(--alerta);font-weight:400;line-height:1;">6,8%</div>
+        <h4 style="margin-top:0.6em;color:var(--ink);">Hiper-frequentadores</h4>
+        <p style="color:var(--ink-soft);font-size:0.78em;line-height:1.5;">169 utentes com ≥5 idas ao SU/ano. Geram 1&thinsp;248 episódios — uma única intervenção neste grupo tem retorno imediato.</p>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:auto;">
+      "10% dos utentes concentram 39% dos custos. <em>Sabemos quem são. Sabemos onde estão.</em>"
+      <span class="source">Listagem nominal de utentes &middot; IQVIA 2024</span>
+    </div>
+    <div class="slide-foot">FONTE: IQVIA · LISTAGEM NOMINAL</div>
+    <div class="slide-num">10 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SECÇÃO 3 DIVISÓRIA ============ -->
+<section class="section-divider">
+  <div class="inner">
+    <div class="num">CAPÍTULO 03</div>
+    <h2>O percurso <em>proposto</em>.</h2>
+    <p class="descricao">Um modelo integrado que articula CSP, Hospital de Dia, Consulta Hospitalar e Internamento — sustentado por uma Equipa de Transição e por monitorização remota com plataforma digital.</p>
+  </div>
+</section>
+
+<!-- ============ NOVO SLIDE 12: FATORES CRÍTICOS DE SUCESSO ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Fatores críticos de sucesso</div>
+    <h2>As <em>nove condições</em> não-negociáveis para o sucesso.</h2>
+
+    <p class="body-text" style="margin-top:0.4em;margin-bottom:0.3em;font-size:1.15em;">
+      A efetividade do PAI-IC depende de condições estruturais, organizacionais e profissionais que assegurem implementação <strong>consistente e sustentável</strong>.
+    </p>
+
+    <div class="fcs-grid">
+      <div class="fcs-card">
+        <div class="fcs-num">01 &middot; Pessoas</div>
+        <div class="fcs-tit">Formação multiprofissional estruturada</div>
+        <div class="fcs-desc">Capacitação contínua de equipas clínicas e não clínicas, com alinhamento à evidência e uniformidade de práticas.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">02 &middot; Clínica</div>
+        <div class="fcs-tit">Identificação precoce e uniforme</div>
+        <div class="fcs-desc">Critérios diagnósticos, algoritmos e ferramentas de estratificação de risco aplicados de forma sistemática.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">03 &middot; Liderança</div>
+        <div class="fcs-tit">Figuras-chave de coordenação</div>
+        <div class="fcs-desc">Elos de Ligação nos CSP/CH e Enfermeiro de Ligação Hospitalar — a Equipa de Transição articula tudo.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">04 &middot; Comunicação</div>
+        <div class="fcs-tit">Protocolos institucionais eficientes</div>
+        <div class="fcs-desc">Canais formais, plataformas digitais e registos estruturados — comunicação rápida, bidirecional e documentada.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">05 &middot; Processo</div>
+        <div class="fcs-tit">Documentação clínica normalizada</div>
+        <div class="fcs-desc">Check-lists pré-alta, notas de alta uniformizadas e registos estruturados que reduzem variabilidade.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">06 &middot; Melhoria contínua</div>
+        <div class="fcs-tit">Reuniões clínicas e revisões interpares</div>
+        <div class="fcs-desc">Discussão periódica de casos e análise de eventos críticos como motor de aprendizagem organizacional.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">07 &middot; Tecnologia</div>
+        <div class="fcs-tit">Integração digital e apoio analítico</div>
+        <div class="fcs-desc">Dashboards, sistemas de apoio à decisão, plataformas como UpHill e indicadores do BI-CSP para monitorizar e ajustar.</div>
+      </div>
+
+      <div class="fcs-card">
+        <div class="fcs-num">08 &middot; Doente</div>
+        <div class="fcs-tit">Envolvimento ativo do doente e cuidador</div>
+        <div class="fcs-desc">Literacia em saúde, autocuidado e adesão como pilares para reduzir descompensações e readmissões.</div>
+      </div>
+
+      <div class="fcs-card" style="background:linear-gradient(135deg,rgba(245,215,110,.12),rgba(19,169,129,.08));border-color:var(--acento);">
+        <div class="fcs-num" style="color:var(--acento);">09 &middot; Governação</div>
+        <div class="fcs-tit">Compromisso organizacional e suporte executivo</div>
+        <div class="fcs-desc"><strong style="color:var(--ink);">Priorização institucional do PAI-IC, alocação de recursos e alinhamento com a estratégia de governação clínica da ULSLO.</strong></div>
+      </div>
+    </div>
+
+    <div class="slide-foot">FATORES CRÍTICOS DE SUCESSO &middot; PAI-IC</div>
+    <div class="slide-num">12 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13: ARQUITETURA ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Arquitetura do PAI-IC</div>
+    <h2>Cinco <em>níveis assistenciais</em>, uma só trajetória.</h2>
+
+    <div class="pipeline" style="margin-top:1.5em;">
+      <div class="pipe-step">
+        <div class="step-num">01 · CSP</div>
+        <div class="step-tit">Diagnóstico precoce</div>
+        <div class="step-desc">Identificação ativa, ECG, péptidos natriuréticos, referenciação estruturada para confirmação diagnóstica.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">02 · CONSULTA IC</div>
+        <div class="step-tit">Confirmação e estratificação</div>
+        <div class="step-desc">Ecocardiograma, classificação por fenótipo (HFrEF, HFmrEF, HFpEF), titulação dos 4 pilares terapêuticos.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">03 · HOSP. DIA</div>
+        <div class="step-tit">Estabilização ambulatória</div>
+        <div class="step-desc">Diuréticos EV, ferro EV, correções iónicas. Acesso preferencial pós-alta e pelos CSP.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">04 · CSP+UMR</div>
+        <div class="step-tit">Seguimento domiciliário</div>
+        <div class="step-desc">Plano Individual de Cuidados, monitorização remota, plano flexível de diuréticos, educação terapêutica.</div>
+      </div>
+      <div class="pipe-step">
+        <div class="step-num">05 · SU/INTERN.</div>
+        <div class="step-tit">Resposta a descompensação</div>
+        <div class="step-desc">Observação &lt;24h sempre que possível, equipa de ligação, transição de cuidados em 72h.</div>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:2em;">
+      <h4>O elemento diferenciador: a Equipa de Transição</h4>
+      <p>Enfermeiro de Ligação Hospitalar + Elos de Ligação dos CSP, com Unidade de Monitorização Remota centralizada para gestão de avisos clínicos. Modelo inspirado no caso de sucesso da ULS Coimbra (UpHill).</p>
+    </div>
+    <div class="slide-foot">DOCUMENTO PAI-IC · ULSLO 2025</div>
+    <div class="slide-num">13 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 13: DIAGNÓSTICO ESTRUTURADO ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Componente clínico · diagnóstico</div>
+    <h2>Diagnóstico <em>estruturado</em> nos Cuidados de Saúde Primários.</h2>
+
+    <div class="two-col" style="margin-top:1.5em;">
+      <div>
+        <p class="body-text" style="margin-bottom:1em;">
+          Todos os doentes com suspeita de IC seguem um algoritmo uniforme baseado nas <strong>Guidelines da European Society of Cardiology (ESC) 2021</strong>:
+        </p>
+        <ul>
+          <li><strong>História clínica</strong> e exame objetivo dirigidos a sintomas típicos e fatores de risco</li>
+          <li><strong>ECG</strong> em todos os doentes (valor preditivo negativo &gt;90%)</li>
+          <li><strong>Péptidos natriuréticos</strong>: NT-proBNP ≥125 pg/mL ou BNP ≥35 pg/mL</li>
+          <li><strong>Avaliação analítica</strong> alargada e Rx tórax PA+perfil</li>
+          <li><strong>Ecocardiograma</strong> em todos os casos com critério de referenciação</li>
+        </ul>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1em;">Classificação por fenótipo · ESC 2021</h4>
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>FE</th><th>Terapêutica</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>HFrEF</strong></td>
+              <td>≤ 40%</td>
+              <td style="font-size:0.85em;">4 pilares: IECA/ARNI + BB + ARM + iSGLT2</td>
+            </tr>
+            <tr>
+              <td><strong>HFmrEF</strong></td>
+              <td>41–49%</td>
+              <td style="font-size:0.85em;">iSGLT2 + individualização</td>
+            </tr>
+            <tr>
+              <td><strong>HFpEF</strong></td>
+              <td>≥ 50%</td>
+              <td style="font-size:0.85em;">iSGLT2 + comorbilidades</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1.5em;padding:1em 1.5em;background:rgba(19,169,129,.08);border-left:2px solid var(--verde-claro);">
+          <p style="font-size:0.8em;color:var(--ink-soft);margin:0;">
+            <strong style="color:var(--verde-claro);">Meta:</strong> aumentar em <strong>5%</strong> o número de utentes incluídos no PAI até Dez/2026 (de 2 470 para ~2 594), através de identificação ativa.
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">ESC GUIDELINES 2021</div>
+    <div class="slide-num">14 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 14: MONITORIZAÇÃO REMOTA ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Automação de cuidados</div>
+    <h2>Aprender com quem já <em>provou</em> o modelo.</h2>
+
+    <div class="two-col-wide" style="margin-top:1.5em;">
+      <div>
+        <p class="body-text" style="margin-bottom:1.5em;">
+          A <strong>ULS de Coimbra</strong> opera há mais de 18 meses uma <strong>Unidade de Monitorização Remota (UMR)</strong> centralizada, suportada pela plataforma UpHill, com resultados auditáveis.
+        </p>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1em;">
+          <div class="kpi">
+            <div class="v">3&thinsp;698</div>
+            <div class="l">Jornadas ativas</div>
+          </div>
+          <div class="kpi">
+            <div class="v">25&thinsp;137</div>
+            <div class="l">Questionários enviados</div>
+          </div>
+          <div class="kpi">
+            <div class="v"><em>20%</em></div>
+            <div class="l">Taxa de geração de avisos</div>
+          </div>
+          <div class="kpi">
+            <div class="v"><em>89%</em></div>
+            <div class="l">Resolvidos por enfermagem</div>
+          </div>
+        </div>
+        <p style="font-size:0.75em;color:var(--ink-dim);margin-top:1.2em;font-style:italic;">
+          Apenas 1 em cada 5 respostas gera um aviso; desses, 89% resolvem-se com recomendação de enfermagem. Apenas 1,6% terminam em referenciação ao SU.
+        </p>
+      </div>
+      <div>
+        <h4 style="margin-bottom:1em;">Estudo de custo-efetividade · subgrupo HFpEF</h4>
+        <p class="body-text" style="font-size:0.85em;">
+          Resultados preliminares de estudo em parceria com a <strong>Uppsala Health Economics</strong> e o <strong>Karolinska Institute</strong>, sobre o subgrupo IC com FE preservada:
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1em;margin-top:1.5em;">
+          <div style="text-align:center;padding:1em;background:rgba(19,169,129,.08);border-radius:4px;">
+            <div style="font-family:var(--serif);font-size:2.2em;color:var(--verde-claro);font-weight:400;line-height:1;">−29%</div>
+            <div style="font-size:0.6em;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.6em;">Hospitalizações</div>
+            <div style="font-size:0.55em;color:var(--ink-dim);margin-top:0.3em;">IRR 0,71 (IC 95%: 0,52–0,95)</div>
+          </div>
+          <div style="text-align:center;padding:1em;background:rgba(19,169,129,.08);border-radius:4px;">
+            <div style="font-family:var(--serif);font-size:2.2em;color:var(--verde-claro);font-weight:400;line-height:1;">−25%</div>
+            <div style="font-size:0.6em;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.6em;">Visitas urgentes</div>
+            <div style="font-size:0.55em;color:var(--ink-dim);margin-top:0.3em;">IRR 0,75 (IC 95%: 0,61–0,91)</div>
+          </div>
+          <div style="text-align:center;padding:1em;background:rgba(19,169,129,.08);border-radius:4px;">
+            <div style="font-family:var(--serif);font-size:2.2em;color:var(--verde-claro);font-weight:400;line-height:1;">€508</div>
+            <div style="font-size:0.6em;color:var(--ink-soft);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.6em;">Custo por QALY</div>
+            <div style="font-size:0.55em;color:var(--ink-dim);margin-top:0.3em;">+0,25 QALYs ganhos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">FONTE: UPHILL · ULS COIMBRA · UPPSALA HEALTH ECONOMICS</div>
+    <div class="slide-num">15 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 15: ESTRUTURA HUMANA ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Recursos humanos · dimensionamento</div>
+    <h2>A equipa que precisamos para arrancar.</h2>
+
+    <p class="body-text" style="margin-bottom:1em;">
+      Dimensionamento para integração progressiva de <strong>50% dos 2&thinsp;470 utentes (≈1&thinsp;235)</strong> no primeiro ano, distribuídos pelos níveis assistenciais.
+    </p>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="role">Consulta Hospitalar IC</div>
+        <div class="fte">2,5–3,0 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">2 médicos Medicina Interna/Cardiologia + 1 enfermeiro</div>
+      </div>
+      <div class="team-card">
+        <div class="role">Hospital de Dia</div>
+        <div class="fte">4–6 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">2–3 médicos + 2–3 enfermeiros — ajuste diurético, ferro EV, reavaliação pós-alta</div>
+      </div>
+      <div class="team-card">
+        <div class="role">UMR · Gestão de Alertas</div>
+        <div class="fte">2,0 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">Enfermeiros dedicados à monitorização remota e triagem clínica</div>
+      </div>
+      <div class="team-card">
+        <div class="role">Equipa Ligação · Internamento</div>
+        <div class="fte">1,5–2,0 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">1 médico + 1 enfermeiro — gestão da alta e transição de cuidados</div>
+      </div>
+      <div class="team-card">
+        <div class="role">Equipa Ligação · SU</div>
+        <div class="fte">1,5 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">Avaliação de elegibilidade, referenciação e alta precoce ≤24h</div>
+      </div>
+      <div class="team-card">
+        <div class="role">Equipas Ligação · 15 USF/UCSP</div>
+        <div class="fte">4,5–6,0 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+        <div class="desc">Médicos MF (focal points) + enfermeiros de família, 0,3–0,4 FTE por unidade</div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:1.5em;padding:1.2em 1.8em;background:linear-gradient(135deg,rgba(19,169,129,.15),rgba(29,111,184,.1));border:1px solid var(--verde-profundo);border-radius:4px;">
+      <div>
+        <div style="font-family:var(--mono);font-size:0.55em;color:var(--verde-claro);letter-spacing:0.2em;text-transform:uppercase;">Coordenação central</div>
+        <div style="font-size:0.85em;color:var(--ink-soft);margin-top:0.3em;">1 coordenador clínico + 1 gestor operacional · 0,7–0,8 FTE</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="font-family:var(--mono);font-size:0.55em;color:var(--verde-claro);letter-spacing:0.2em;text-transform:uppercase;">Total estimado</div>
+        <div style="font-family:var(--serif);font-size:2em;color:var(--ink);font-weight:400;line-height:1;margin-top:0.2em;">~16–21 <span style="font-size:0.5em;color:var(--ink-soft);">FTE</span></div>
+      </div>
+    </div>
+    <div class="slide-foot">DOCUMENTO PAI-IC · ULSLO 2025</div>
+    <div class="slide-num">16 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SECÇÃO 4 DIVISÓRIA ============ -->
+<section class="section-divider">
+  <div class="inner">
+    <div class="num">CAPÍTULO 04</div>
+    <h2>O caso <em>financeiro</em>.</h2>
+    <p class="descricao">Três cenários de implementação progressiva, simulados com base nos resultados auditados da ULS de Coimbra (UpHill) e nos custos reais por episódio na ULSLO.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 17: SIMULADOR INTERATIVO ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Simulador · 3 cenários</div>
+    <h2>Quanto <em>poupamos</em>, em função do nível de adoção.</h2>
+
+    <div class="scen-control">
+      <button class="scen-btn" data-scen="2">Cenário 1 · Conservador · 300 doentes</button>
+      <button class="scen-btn active" data-scen="1">Cenário 2 · Base · 500 doentes</button>
+      <button class="scen-btn" data-scen="3">Cenário 3 · Acelerado · 750 doentes</button>
+    </div>
+
+    <div class="scen-content">
+      <div class="scen-stats">
+        <div class="scen-stat">
+          <span class="l">Doentes elegíveis para tele-seguimento</span>
+          <span class="v" id="scen-doentes">500</span>
+        </div>
+        <div class="scen-stat">
+          <span class="l">Doentes com tele-seguimento ativo (25%)</span>
+          <span class="v" id="scen-ativo">125</span>
+        </div>
+        <div class="scen-stat">
+          <span class="l">Avisos clínicos gerados/semana</span>
+          <span class="v" id="scen-avisos">15</span>
+        </div>
+        <div class="scen-stat">
+          <span class="l">Resolvidos remotamente por enfermagem (89%)</span>
+          <span class="v" id="scen-remoto">13,4</span>
+        </div>
+        <div class="scen-stat">
+          <span class="l">Custo operacional anual (RH: 2 enf. + 1 TSDT + 1 assist. técnico)</span>
+          <span class="v" id="scen-custo">€114&thinsp;000</span>
+        </div>
+        <div class="scen-stat destaque">
+          <span class="l">Retorno do Investimento (ROI) anual</span>
+          <span class="v" id="scen-roi">€789&thinsp;000</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;justify-content:space-between;gap:1em;">
+        <div style="background:rgba(232,93,117,.08);border-left:3px solid var(--alerta);padding:1.4em 1.6em;border-radius:4px;">
+          <div style="font-family:var(--mono);font-size:0.7em;color:var(--alerta);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5em;">Custo atual · SU + Internamentos</div>
+          <div style="font-family:var(--serif);font-size:2.6em;color:var(--alerta);line-height:1;font-weight:400;" id="scen-atual">€1&thinsp;806&thinsp;000</div>
+          <div style="color:var(--ink-soft);font-size:0.9em;margin-top:0.6em;line-height:1.4;">Custo anual sem intervenção, assumindo 1 ida ao SU e 1 internamento/utente.</div>
+        </div>
+
+        <div style="background:rgba(19,169,129,.1);border-left:3px solid var(--verde-claro);padding:1.4em 1.6em;border-radius:4px;">
+          <div style="font-family:var(--mono);font-size:0.7em;color:var(--verde-claro);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5em;">Após PAI-IC · redução de 50%</div>
+          <div style="font-family:var(--serif);font-size:2.6em;color:var(--verde-claro);line-height:1;font-weight:400;" id="scen-futuro">€903&thinsp;000</div>
+          <div style="color:var(--ink-soft);font-size:0.9em;margin-top:0.6em;line-height:1.4;">Custo anual estimado após implementação, com base nos resultados auditados de PAI similares.</div>
+        </div>
+
+        <div style="background:linear-gradient(135deg,rgba(245,215,110,.12),rgba(19,169,129,.08));border-left:3px solid var(--acento);padding:1.4em 1.6em;border-radius:4px;">
+          <div style="font-family:var(--mono);font-size:0.7em;color:var(--acento);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5em;">Recursos poupados/ano</div>
+          <div style="font-family:var(--serif);font-size:2.6em;color:var(--acento);line-height:1;font-weight:400;" id="scen-poupado">€903&thinsp;000</div>
+          <div style="color:var(--ink-soft);font-size:0.9em;margin-top:0.6em;line-height:1.4;">Diferença entre o cenário atual e o cenário pós-implementação do PAI-IC.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">SIMULADOR · 3 CENÁRIOS · ULSLO</div>
+    <div class="slide-num">18 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 18: PRESSUPOSTOS ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Transparência metodológica</div>
+    <h2>Os <em>pressupostos</em> da simulação.</h2>
+
+    <div class="two-col" style="margin-top:1.5em;">
+      <div>
+        <h4 style="color:var(--verde-claro);margin-bottom:1em;">Custos operacionais · recursos humanos</h4>
+        <table>
+          <tbody>
+            <tr><td>2 enfermeiros a tempo inteiro (Hospital de Dia)</td><td class="num">€65 000</td></tr>
+            <tr><td>1 TSDT Cardiopneumologia (ecocardiografia)</td><td class="num">€27 200</td></tr>
+            <tr><td>1 assistente técnico (apoio administrativo)</td><td class="num">€21 800</td></tr>
+            <tr><td><strong>Total RH · equipa completa (cenário Base)</strong></td><td class="num" style="color:var(--verde-claro);"><strong>€114 000</strong></td></tr>
+            <tr><td>Médicos internistas (afetação interna, 10 h/sem)</td><td class="num">sem custo</td></tr>
+            <tr><td>Taxa de ativação semanal de tele-seguimento</td><td class="num">25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <h4 style="color:var(--verde-claro);margin-bottom:1em;">Resolução dos avisos</h4>
+        <table>
+          <tbody>
+            <tr><td>Resolvido remotamente (enfermagem)</td><td class="num">89,0%</td></tr>
+            <tr><td>Referenciação consulta MGF</td><td class="num">2,0%</td></tr>
+            <tr><td>Referenciação consulta hospitalar</td><td class="num">1,9%</td></tr>
+            <tr><td>Encaminhamento teleconsulta</td><td class="num">5,5%</td></tr>
+            <tr><td>Referenciação ao SU</td><td class="num">1,6%</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:1.5em;padding:1em 1.5em;background:rgba(29,111,184,.1);border-left:2px solid var(--azul-claro);">
+          <p style="font-size:0.75em;color:var(--ink-soft);margin:0;line-height:1.5;">
+            <strong style="color:var(--azul-claro);">Notas:</strong> Custos por hospitalização (€3 500) e por episódio de urgência (€112) baseados em médias do SNS. A redução de 50% no recurso a urgência/internamento corresponde ao observado em PAIs análogos. O custo de RH é escalado proporcionalmente à dimensão da população em cada cenário (€114 000 na equipa completa do cenário Base).
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">FONTE: FICHEIROS DE CUSTO · ULSLOdi 2025</div>
+    <div class="slide-num">19 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 19: ROI POR CENÁRIO ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Retorno do investimento · síntese</div>
+    <h2>Em <em>todos os cenários</em>, o ROI é positivo no ano 1.</h2>
+
+    <table style="margin-top:1.5em;font-size:0.85em;">
+      <thead>
+        <tr>
+          <th>Cenário</th>
+          <th style="text-align:right;">Doentes</th>
+          <th style="text-align:right;">Custo operacional/ano</th>
+          <th style="text-align:right;">Recursos poupados/ano</th>
+          <th style="text-align:right;">ROI líquido</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Conservador</strong><br><span style="font-size:0.85em;color:var(--ink-dim);">Início; 1 UF piloto</span></td>
+          <td class="num">300</td>
+          <td class="num">€68&thinsp;400</td>
+          <td class="num">€541&thinsp;800</td>
+          <td class="num" style="color:var(--verde-claro);">€473&thinsp;400</td>
+        </tr>
+        <tr>
+          <td><strong>Base · recomendado</strong><br><span style="font-size:0.85em;color:var(--ink-dim);">Ano 1 do projeto</span></td>
+          <td class="num">500</td>
+          <td class="num">€114&thinsp;000</td>
+          <td class="num">€903&thinsp;000</td>
+          <td class="num" style="color:var(--verde-claro);">€789&thinsp;000</td>
+        </tr>
+        <tr>
+          <td><strong>Acelerado</strong><br><span style="font-size:0.85em;color:var(--ink-dim);">Ano 2; escala ULSLO</span></td>
+          <td class="num">750</td>
+          <td class="num">€171&thinsp;000</td>
+          <td class="num">€1&thinsp;354&thinsp;500</td>
+          <td class="num" style="color:var(--verde-claro);">€1&thinsp;183&thinsp;500</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div style="margin-top:2em;">
+      <p class="body-text" style="font-size:1.1em;line-height:1.6;">
+        <strong>Cada euro investido nos recursos humanos do PAI-IC retorna aproximadamente €8</strong> em custos evitados de urgência e internamento. Este cálculo é <em>conservador</em>: assume apenas 50% de redução em SU+internamentos e não inclui ganhos em QALYs, satisfação dos profissionais ou redução da pressão sobre o SU geral da ULSLO.
+      </p>
+    </div>
+    <div class="slide-foot">SIMULAÇÃO ULSLO &middot; CENÁRIOS 1, 2, 3</div>
+    <div class="slide-num">20 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SECÇÃO 5 DIVISÓRIA ============ -->
+<section class="section-divider">
+  <div class="inner">
+    <div class="num">CAPÍTULO 05</div>
+    <h2>O que <em>pedimos</em> ao Conselho.</h2>
+    <p class="descricao">Validação política, mandato organizacional e três decisões concretas para arrancar em 2026.</p>
+  </div>
+</section>
+
+<!-- ============ SLIDE 21: PEDIDOS ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Três decisões para arrancar</div>
+    <h2>O que precisamos do <em>Conselho de Administração</em>.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.5em;margin-top:1.5em;flex:1;align-content:flex-start;">
+      <div style="padding:1.5em;border:1px solid var(--linha);border-radius:4px;background:rgba(255,255,255,.02);border-top:3px solid var(--verde-claro);">
+        <div style="font-family:var(--mono);font-size:0.55em;color:var(--verde-claro);letter-spacing:0.2em;margin-bottom:0.8em;">PEDIDO 01</div>
+        <h3 style="font-size:1.4em;margin-bottom:0.6em;">Mandato político</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;line-height:1.55;">Validação do PAI-IC como projeto estratégico da ULSLO para 2026–2028, com inclusão no contrato-programa e no plano de atividades. Designação da equipa coordenadora.</p>
+        <div style="margin-top:1.5em;padding-top:1em;border-top:1px solid var(--linha);">
+          <span class="badge">Custo zero</span>
+        </div>
+      </div>
+
+      <div style="padding:1.5em;border:1px solid var(--linha);border-radius:4px;background:rgba(255,255,255,.02);border-top:3px solid var(--azul-claro);">
+        <div style="font-family:var(--mono);font-size:0.55em;color:var(--azul-claro);letter-spacing:0.2em;margin-bottom:0.8em;">PEDIDO 02</div>
+        <h3 style="font-size:1.4em;margin-bottom:0.6em;">Recursos humanos</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;line-height:1.55;">Alocação progressiva de <strong>16–21 FTE</strong> entre 2026 e 2028, com início pela UMR (2 FTE enfermagem) e Equipa de Ligação Hospitalar (1,5–2 FTE). Os restantes recursos derivam de redistribuição funcional.</p>
+        <div style="margin-top:1.5em;padding-top:1em;border-top:1px solid var(--linha);">
+          <span style="font-family:var(--serif);font-size:1.4em;color:var(--azul-claro);">~3,5 FTE</span>
+          <span style="font-size:0.7em;color:var(--ink-soft);"> · ano 1</span>
+        </div>
+      </div>
+
+      <div style="padding:1.5em;border:1px solid var(--linha);border-radius:4px;background:rgba(255,255,255,.02);border-top:3px solid var(--acento);">
+        <div style="font-family:var(--mono);font-size:0.55em;color:var(--acento);letter-spacing:0.2em;margin-bottom:0.8em;">PEDIDO 03</div>
+        <h3 style="font-size:1.4em;margin-bottom:0.6em;">Investimento tecnológico</h3>
+        <p style="color:var(--ink-soft);font-size:0.85em;line-height:1.55;">Contratação da plataforma UpHill (ou equivalente) para monitorização remota — investimento amortizado em &lt;3 meses pelos custos evitados em internamentos e urgências.</p>
+        <div style="margin-top:1.5em;padding-top:1em;border-top:1px solid var(--linha);">
+          <span style="font-family:var(--serif);font-size:1.4em;color:var(--acento);">ROI &gt; 50×</span>
+          <span style="font-size:0.7em;color:var(--ink-soft);"> · payback &lt;3m</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote-block" style="margin-top:1.5em;">
+      Não estamos a pedir um <em>novo orçamento</em> — estamos a propor a realocação inteligente de uma fração do que já gastamos em internamentos evitáveis.
+    </div>
+    <div class="slide-foot">PROPOSTA AO CA &middot; NOV 2025</div>
+    <div class="slide-num">22 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 22: ROADMAP ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Roadmap de implementação</div>
+    <h2>De zero a <em>1 235 utentes</em> em 12 meses.</h2>
+
+    <div style="margin-top:2em;flex:1;">
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:2em;align-items:start;padding:1.2em 0;border-bottom:1px solid var(--linha);">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.6em;color:var(--verde-claro);letter-spacing:0.2em;">FASE 0</div>
+          <div style="font-family:var(--serif);font-size:1.4em;color:var(--ink);margin-top:0.3em;">Q1 2026</div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:0.4em;">Mobilização e arranque</h4>
+          <p style="color:var(--ink-soft);font-size:0.85em;">Aprovação CA · Constituição formal das equipas · Definição de protocolos · Formação inicial · Contratação da plataforma de monitorização · Definição de KPIs e dashboards</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:2em;align-items:start;padding:1.2em 0;border-bottom:1px solid var(--linha);">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.6em;color:var(--azul-claro);letter-spacing:0.2em;">FASE 1</div>
+          <div style="font-family:var(--serif);font-size:1.4em;color:var(--ink);margin-top:0.3em;">Q2 2026</div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:0.4em;">Piloto — Cenário Conservador (300 utentes)</h4>
+          <p style="color:var(--ink-soft);font-size:0.85em;">Foco nos 169 hiper-frequentadores e nos 155 utentes com probabilidade de internamento &gt;50% a 12 meses · USF Ramada como piloto · UMR ativa · Equipa de Transição operacional</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:2em;align-items:start;padding:1.2em 0;border-bottom:1px solid var(--linha);">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.6em;color:var(--azul-claro);letter-spacing:0.2em;">FASE 2</div>
+          <div style="font-family:var(--serif);font-size:1.4em;color:var(--ink);margin-top:0.3em;">Q3-Q4 2026</div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:0.4em;">Escala — Cenário Base (500 utentes)</h4>
+          <p style="color:var(--ink-soft);font-size:0.85em;">Extensão a 8 USF/UCSP · Integração formal do Hospital de Dia · Primeira avaliação de impacto · Ajuste do modelo</p>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:120px 1fr;gap:2em;align-items:start;padding:1.2em 0;">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.6em;color:var(--acento);letter-spacing:0.2em;">FASE 3</div>
+          <div style="font-family:var(--serif);font-size:1.4em;color:var(--ink);margin-top:0.3em;">2027</div>
+        </div>
+        <div>
+          <h4 style="margin-bottom:0.4em;">Maturação — Cenário Acelerado (1 235 utentes · 50%)</h4>
+          <p style="color:var(--ink-soft);font-size:0.85em;">Cobertura nas 15 USF/UCSP · Avaliação independente de custo-efetividade · Publicação científica · Modelo replicável para outros PAI da ULSLO</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-foot">ROADMAP 2026–2027</div>
+    <div class="slide-num">23 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 23: METAS 2026 ============ -->
+<section data-background-color="#0a1929">
+  <div class="slide-wrap">
+    <div class="eyebrow">Metas mensuráveis para Dezembro 2026</div>
+    <h2>Como <em>saberão</em> que está a funcionar.</h2>
+
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1.2em;margin-top:1.5em;flex:1;">
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Identificação ativa de novos doentes</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">+5%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 2 470 para ~2 594 utentes codificados</p>
+      </div>
+
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Redução do n.º médio de contactos</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">−5%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 19,0 para 18,05 — via Plano Individual de Cuidados</p>
+      </div>
+
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Hiper-frequentadores SU</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">−10%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 169 para 152 utentes · de 1 248 para 1 123 episódios</p>
+      </div>
+
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Polimedicação (≥10 fármacos)</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">−5%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 1 816 para 1 725 utentes · poupança farmacêutica ~€270k</p>
+      </div>
+
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Probabilidade internamento &gt;50% (12m)</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">−5%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 155 para 147 utentes em risco crítico</p>
+      </div>
+
+      <div style="padding:1.2em 1.5em;border:1px solid var(--linha);background:rgba(255,255,255,.02);">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <h4 style="font-size:0.95em;">Cobertura por equipa de família</h4>
+          <div style="font-family:var(--serif);font-size:1.6em;color:var(--verde-claro);">90%</div>
+        </div>
+        <p style="color:var(--ink-dim);font-size:0.7em;margin-top:0.4em;">De 86,2% para 90% nos doentes do PAI</p>
+      </div>
+    </div>
+
+    <div class="highlight-box" style="margin-top:1.5em;">
+      <h4>Indicadores clínicos complementares</h4>
+      <p>
+        % utentes com PIC ativo · % HFrEF com 4 pilares prescritos · Tempo médio de espera para Consulta IC e para reavaliação CSP pós-alta · Taxa de internamento por descompensação IC.
+      </p>
+    </div>
+    <div class="slide-foot">METAS DEZ 2026 · DERIVADAS DO PLANO DE AÇÃO IQVIA</div>
+    <div class="slide-num">24 / 25</div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 24 - FECHO ============ -->
+<section data-background-color="#051426" class="final">
+  <div class="slide-wrap" style="justify-content:center;">
+    <div style="text-align:left;max-width:1100px;">
+      <div class="eyebrow" style="justify-content:flex-start;">Em resumo</div>
+      <h2 style="font-size:3.4em;line-height:1.05;margin-bottom:0.6em;">
+        2 470 doentes.<br>
+        €13 milhões em custos.<br>
+        <em>Uma oportunidade que conhecemos pelo nome.</em>
+      </h2>
+      <p style="color:var(--ink-soft);font-size:1.05em;line-height:1.6;max-width:850px;">
+        Temos a evidência (IQVIA), o modelo (ULS Coimbra + ULS Litoral Alentejano), as guidelines (ESC 2021), as equipas e os utentes identificados. O que pedimos hoje ao Conselho de Administração é o <em>sinal verde</em> para começar.
+      </p>
+
+      <div style="margin-top:3em;padding-top:2em;border-top:1px solid var(--linha);display:flex;justify-content:space-between;align-items:flex-end;">
+        <div>
+          <div style="font-family:var(--mono);font-size:0.55em;color:var(--verde-claro);letter-spacing:0.2em;text-transform:uppercase;margin-bottom:0.6em;">Equipa coordenadora</div>
+          <p style="color:var(--ink-soft);font-size:0.78em;line-height:1.5;">
+            Luís Martins · Olga Pereira · Ana Reis · Clara Peixoto · Fátima Franco · Anabela Caseiro · Rogério de Matos · Tiago Condeço · Bruno Pedrosa · Catarina Santos · Ricardo Cunha
+          </p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-family:var(--serif);font-style:italic;font-size:1.4em;color:var(--verde-claro);">Obrigado.</div>
+          <div style="font-family:var(--mono);font-size:0.55em;color:var(--ink-dim);letter-spacing:0.15em;margin-top:0.4em;">DISCUSSÃO &middot; Q&amp;A</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  // ----- Reveal config -----
+  Reveal.initialize({
+    hash: true,
+    slideNumber: false,
+    transition: 'fade',
+    transitionSpeed: 'default',
+    backgroundTransition: 'fade',
+    width: 1600,
+    height: 900,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    controls: true,
+    progress: true,
+    center: false
+  });
+
+  // ----- Cenários: dados -----
+  // Custo de RH = 2 enfermeiros (65 000) + 1 TSDT (27 200) + 1 assistente técnico (21 800)
+  // = 114 000/ano na equipa completa (cenário Base, 500 doentes).
+  // Escalado proporcionalmente à dimensão da população em cada cenário.
+  const cenarios = {
+    1: { // Base (500)
+      nome: 'Base · 500 doentes',
+      doentes: 500,
+      ativo: 125,
+      avisos: 15,
+      remoto: 13.35,
+      custoRH: 114000,
+      custoTotalAtual: 1806000,
+      poupado: 903000,
+      roi: 789000
+    },
+    2: { // Conservador (300)
+      nome: 'Conservador · 300 doentes',
+      doentes: 300,
+      ativo: 75,
+      avisos: 9,
+      remoto: 8.01,
+      custoRH: 68400,
+      custoTotalAtual: 1083600,
+      poupado: 541800,
+      roi: 473400
+    },
+    3: { // Acelerado (750)
+      nome: 'Acelerado · 750 doentes',
+      doentes: 750,
+      ativo: 187.5,
+      avisos: 22.5,
+      remoto: 20.03,
+      custoRH: 171000,
+      custoTotalAtual: 2709000,
+      poupado: 1354500,
+      roi: 1183500
+    }
+  };
+
+  // ----- Formatação -----
+  function fmtEuro(v){
+    return '€' + v.toLocaleString('pt-PT', { maximumFractionDigits: 0 });
+  }
+  function fmtNum(v, dec=0){
+    return v.toLocaleString('pt-PT', { maximumFractionDigits: dec, minimumFractionDigits: dec });
+  }
+
+  // ----- Render -----
+  function updateScenStats(scen){
+    const c = cenarios[scen];
+    document.getElementById('scen-doentes').textContent = c.doentes;
+    document.getElementById('scen-ativo').textContent = c.ativo;
+    document.getElementById('scen-avisos').textContent = c.avisos;
+    document.getElementById('scen-remoto').textContent = fmtNum(c.remoto, 1);
+    document.getElementById('scen-custo').textContent = fmtEuro(c.custoRH);
+    document.getElementById('scen-roi').textContent = fmtEuro(c.roi);
+    document.getElementById('scen-atual').textContent = fmtEuro(c.custoTotalAtual);
+    document.getElementById('scen-futuro').textContent = fmtEuro(c.custoTotalAtual - c.poupado);
+    document.getElementById('scen-poupado').textContent = fmtEuro(c.poupado);
+  }
+
+  // ----- Listeners -----
+  document.querySelectorAll('.scen-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.scen-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const scen = this.dataset.scen;
+      updateScenStats(scen);
+    });
+  });
+
+  window.addEventListener('load', () => {
+    updateScenStats(1);
+  });
+</script>
+
+</body>
+</html>
